@@ -1,6 +1,10 @@
 {% extends "index.html" %}
 
 {% block title %}{{ config.title }} - {{ section.title }}{% endblock title %}
+{% block metadesc %}{% if section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}{% endblock metadesc %}
+{% block ogtitle %}{{ config.title }} - {{ section.title }}{% endblock ogtitle %}
+{% block ogdesc %}{% if section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}{% endblock ogdesc %}
+{% block ogurl %}{{ section.permalink | safe }}{% endblock ogurl %}
 
 {% block header %}
 <div class="page-header">
@@ -9,8 +13,8 @@
 {% endblock header %}
 
 {% block main %}
-  {% for page in paginator.pages %}
-    {{ macro::post_max(page=page) }}
+  {% for post in paginator.pages %}
+    {{ macro::post_max(page=post) }}
   {% endfor %}
 
   {{ macro::paginator(ref=paginator, extra=config.extra) }}

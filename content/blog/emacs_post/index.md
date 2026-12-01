@@ -12,13 +12,13 @@ tags = ["emacs", "vscode", "IDE", "productivity"]
 
 [extra]
 comments = true
-lang = "pt"
+lang = "en"
 image = "emacs_post.png"
 +++
 
-# tbh I have to confess that while there are many things I like about both emacs and vs code, I have to confess that at the end it just came to a subjective feeling. Emacs just gave me a better feeling about writing code that I was missing with electron based vs code
+To be honest, while there are many things I like about both Emacs and VS Code, at the end of the day it came down to a subjective feeling. Emacs just gave me a better feeling about writing code that I was missing with Electron-based VS Code.
 
-screenshot of me writing this post from inside emacs:
+Screenshot of me writing this post from inside Emacs:
 ![screenshot](post_screenshot.png)
 
 GitHub: [https://github.com/abhatem/emacs](https://github.com/abhatem/emacs)

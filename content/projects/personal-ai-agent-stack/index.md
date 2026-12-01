@@ -14,9 +14,8 @@ tags = ["ai", "local-ai", "hermes", "llm", "qwen", "openai", "gpu"]
 comments = true
 lang = "en"
 image = "hermes-agent.jpg"
+image_position = "left top"
 +++
-
-# My AI Agent Setup: Local Models, Cloud APIs, and a Lot of Tinkering
 
 ## TL;DR
 

@@ -7,17 +7,17 @@ aliases = ["/talking-cat/"]
 
 [taxonomies]
 categories = ["projects"]
-tags = ["nodemcu", "iot", "projects", "showing off"]
+tags = ["nodemcu", "iot", "esp32", "hardware"]
 
 [extra]
 comments = true
 lang = "en"
-image = "skeleton_on_couch.PNG" 
+image = "skeleton_on_couch.jpg"
 +++
 
-# I built a talking cat!
-While walking around Gieselarstr. in Munich and passing flying tiger something caugth my eye, a cat skeleton being sold as hallowing decoration. Looking closer at it, it seemed to have a mouth that could be opened and closed and a movable head. Looking at it, it was begging for more life to be put into it. So I bought it and started thinking about how to make it talk.
-![skeleton on couch](skeleton_on_couch.PNG)
+While walking around Gieselarstr. in Munich and passing Flying Tiger, something caught my eye: a cat skeleton being sold as a Halloween decoration. Looking closer at it, it seemed to have a mouth that could be opened and closed and a movable head. Looking at it, it was begging for more life to be put into it. So I bought it and started thinking about how to make it talk.
+
+![skeleton on couch](skeleton_on_couch.jpg)
 
 ## Components
 Thought I'd get this out of the way first, the components that I ended up using for this project in the end:
@@ -36,8 +36,9 @@ I started with the electronics sprawled out on my desk. It was your standard "br
 
 Getting the audio to play was surprisingly straightforward. I wired up the MAX98357A amp to the ESP32’s I2S pins, connected the speaker, and boom, I had a very janky Bluetooth speaker. The real headache was the synchronization.
 
-This step also involved me soldering the pins on the MAX98357A since the breakout board I had didn't have any headers soldered on it 🥲. I didn't really have a soldering station at home, just a soldering iron. Felt like building iron man in a cave scene here 
-![soldering iron image](soldering_setup.png)
+This step also involved me soldering the pins on the MAX98357A since the breakout board I had didn't have any headers soldered on it 🥲. I didn't really have a soldering station at home, just a soldering iron. Felt like building Iron Man in a cave here.
+
+![soldering iron image](soldering_setup.jpg)
 
 ### Attempt 1: The "Robotic" Approach
 My first thought was to just check if music was playing or not. I found a library example that used the Bluetooth AVRCP protocol (basically how your headphones tell your phone to pause). I tweaked the code so that when the status changed to `PLAYING`, the servo opened, and when it stopped, it closed.
@@ -99,9 +100,13 @@ Once I pinned the tasks to separate cores, the stutter vanished instantly. The s
 {{ youtube(id="tQ8SOMY6JGc") }}
 
 ## Skeleton Surgery
-now that I had the electronics working, I had to figure out how to fit them into the skeleton and make the mouth move when audio is played. I started with trying to see what the best way to move the jaw was. Fiddling around, I figured that a paperclip bent into a hook shape was actually ideal since it was flexible engough for me to put into shape and strong enough to move the jaw without bending. 
+Now that I had the electronics working, I had to figure out how to fit them into the skeleton and make the mouth move when audio is played. I started with trying to see what the best way to move the jaw was. Fiddling around, I figured that a paperclip bent into a hook shape was actually ideal since it was flexible enough for me to put into shape and strong enough to move the jaw without bending.
 
-I thought that making a whole in the jaw and passing the paperclip through it would be the best way to connect the servo to the jaw. After some trial (and not having a drill), I realized that this wasn't such a good idea. ![image of hole in jaw](hole_in_jaw.png) Thinking a bit more and looking at the stuff that I had laying around (yes it was messy at my place then 😅). I realized that the paperclip fit very snug inside the opening in the zip ties I had lying around. This changed the problem from drilling a hole in the jaw to figuring out a way to glue the zip tie onto the jaw which turned out much simpler given that I had a set of 2 part epoxy also laying around. 
+I thought that making a hole in the jaw and passing the paperclip through it would be the best way to connect the servo to the jaw. After some trial (and not having a drill), I realized that this wasn't such a good idea.
+
+![image of hole in jaw](hole_in_jaw.jpg)
+
+Thinking a bit more and looking at the stuff that I had laying around (yes it was messy at my place then 😅), I realized that the paperclip fit very snug inside the opening in the zip ties I had lying around. This changed the problem from drilling a hole in the jaw to figuring out a way to glue the zip tie onto the jaw, which turned out much simpler given that I had a set of 2-part epoxy also laying around.
 {{ youtube(id="i6NJEtw41DQ") }} 
 After the epoxy dried I could move it but I realized the head swivel was a bit annoying when moving and made things slip when it rotated {{ youtube(id="S20OLJxf2OA") }}. 
 So I ended up adding some epoxy on it too to stop it from moving. A bit of cabling later and this is how it looked like {{ youtube(id="sK52k0PhnD4") }}

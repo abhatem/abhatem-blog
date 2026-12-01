@@ -1,40 +1,45 @@
 {% macro post_max(page) %}
-<div>
+<div class="post-card">
   <h1><a href="{{ page.permalink }}">{{ page.title }}</a></h1>
-  <p>{{ page.description }}</p>
+  {% if page.description %}<p>{{ page.description }}</p>{% endif %}
   {% if page.extra.image %}
+    <a href="{{ page.permalink }}" class="post-card-img-link">
     {% if page.extra.image is containing("://") %}
-    <img src="{{ page.extra.image }}"></img>
+      <img class="post-card-img" src="{{ page.extra.image }}" alt="{{ page.title }}" loading="lazy">
     {% else %}
-    <img src="{{ page.permalink | safe }}{{ page.extra.image }}"></img>
+      <img class="post-card-img" src="{{ page.permalink | safe }}{{ page.extra.image }}" alt="{{ page.title }}" loading="lazy">
     {% endif %}
+    </a>
   {% endif %}
   <dl class="dl-horizontal">
+    {% if page.date %}
     <dt>{{ config.extra.label_date }}</dt>
     <dd>{{ page.date | date(format="%Y-%m-%d") }}</dd>
-    
+    {% endif %}
+
     <dt>{{ config.extra.label_author }}</dt>
     <dd>
-      {% if page.extra.author %}c
-        {{page.extra.author}}
+      {% if page.extra.author %}
+        {{ page.extra.author }}
       {% else %}
-        {{config.extra.author}}
+        {{ config.extra.author }}
       {% endif %}
     </dd>
 
-    {% if page.taxonomies.categories %}
+    {% if page.taxonomies.categories or page.taxonomies.tags %}
     <dt>{{ config.extra.label_taxonomy }}</dt>
     <dd>
-      <a href="{{ get_taxonomy_url(kind="categories", name=page.taxonomies.categories[0]) }}">
-        {{ page.taxonomies.categories[0] }}
-      </a>
-      {% if page.taxonomies.tags %}
-      |
-      {% for tag in page.taxonomies.tags %}
-        <a href="{{ get_taxonomy_url(kind="tags", name=tag) }}">{{ tag }}</a>{% if page.taxonomies.tags | length > 1 %}{% if loop.index != page.taxonomies.tags | length %},{% endif %}{% endif %}
-      {% endfor %}
+      {% if page.taxonomies.categories %}
+        {% for cat in page.taxonomies.categories %}
+          <a href="{{ get_taxonomy_url(kind="categories", name=cat) }}">{{ cat }}</a>{% if not loop.last %}, {% endif %}
+        {% endfor %}
       {% endif %}
-    </a>
+      {% if page.taxonomies.categories and page.taxonomies.tags %} | {% endif %}
+      {% if page.taxonomies.tags %}
+        {% for tag in page.taxonomies.tags %}
+          <a href="{{ get_taxonomy_url(kind="tags", name=tag) }}">{{ tag }}</a>{% if not loop.last %}, {% endif %}
+        {% endfor %}
+      {% endif %}
     </dd>
     {% endif %}
 
@@ -45,7 +50,6 @@
     <a href="{{ page.permalink }}" class="btn btn-info" role="button">{{ config.extra.label_read_more }}</a>
   </p>
   <hr class="soften">
-  <p></p>
 </div>
 {% endmacro post_max %}
 
@@ -55,34 +59,69 @@
 {% endmacro post_min %}
 
 
+{% macro post_card_compact(page) %}
+<article class="project-tile">
+  {% if page.extra.image %}
+  <a href="{{ page.permalink }}" class="project-tile__thumb-link">
+    {% if page.extra.image is containing("://") %}
+      <img class="project-tile__thumb" src="{{ page.extra.image }}" alt="{{ page.title }}" loading="lazy"{% if page.extra.image_position %} style="object-position: {{ page.extra.image_position }};"{% endif %}>
+    {% else %}
+      <img class="project-tile__thumb" src="{{ page.permalink | safe }}{{ page.extra.image }}" alt="{{ page.title }}" loading="lazy"{% if page.extra.image_position %} style="object-position: {{ page.extra.image_position }};"{% endif %}>
+    {% endif %}
+  </a>
+  {% endif %}
+  <div class="project-tile__body">
+    <div class="project-tile__meta">
+      {% if page.date %}<span>{{ page.date | date(format="%b %Y") }}</span>{% endif %}
+      <span>&middot; {{ page.reading_time }}'</span>
+      {% if page.extra.featured %}
+        <span class="project-tile__badge">FEATURED</span>
+      {% endif %}
+    </div>
+    <h2 class="project-tile__title">
+      <a href="{{ page.permalink }}">{{ page.title }}</a>
+    </h2>
+    {% if page.description %}
+      <p class="project-tile__desc">{{ page.description }}</p>
+    {% endif %}
+  </div>
+  <div class="project-tile__footer">
+    <a href="{{ page.permalink }}" class="btn btn-info" role="button">{{ config.extra.label_read_more }}</a>
+  </div>
+</article>
+{% endmacro post_card_compact %}
+
+
 {% macro paginator(ref, extra) %}
+{% if ref.number_pagers > 1 %}
 <div class="pagination pagination-centered">
   <ul>
     {% if ref.current_index != 1 %}
-      <li><a href="{{ ref.first }}">&larrb;</a></li>
+      <li><a href="{{ ref.first }}" aria-label="First page">&larrb;</a></li>
     {% else %}
-      <li class="disabled"><a href="{{ ref.first }}">&larrb;</a></li>
+      <li class="disabled"><span>&larrb;</span></li>
     {% endif %}
 
-    {% if ref.next %}
-      <li><a href="{{ ref.previous }}">&larr;</a></li>
+    {% if ref.previous %}
+      <li><a href="{{ ref.previous }}" aria-label="Previous page">&larr;</a></li>
     {% else %}
-      <li class="disabled"><a href="#">&larr;</a></li>
+      <li class="disabled"><span>&larr;</span></li>
     {% endif %}
 
-    <li class="disabled"><a href="#">{{ ref.current_index }}/{{ ref.number_pagers }}</a></li>
-    
+    <li class="disabled"><span>{{ ref.current_index }}/{{ ref.number_pagers }}</span></li>
+
     {% if ref.next %}
-      <li><a href="{{ ref.next }}">&rarr;</a></li>
+      <li><a href="{{ ref.next }}" aria-label="Next page">&rarr;</a></li>
     {% else %}
-      <li class="disabled"><a href="#">&rarr;</a></li>
+      <li class="disabled"><span>&rarr;</span></li>
     {% endif %}
 
     {% if ref.current_index != ref.number_pagers %}
-      <li><a href="{{ ref.last }}">&rarrb;</a></li>
+      <li><a href="{{ ref.last }}" aria-label="Last page">&rarrb;</a></li>
     {% else %}
-      <li class="disabled"><a href="{{ ref.last }}">&rarrb;</a></li>
+      <li class="disabled"><span>&rarrb;</span></li>
     {% endif %}
   </ul>
 </div>
+{% endif %}
 {% endmacro paginator %}

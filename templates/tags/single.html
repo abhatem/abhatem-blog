@@ -1,6 +1,6 @@
 {% extends "index.html" %}
 
-{% block title %}{{ config.title }} - {{ config.extra.label_tags }}{% endblock title %}
+{% block title %}{{ config.title }} - {{ config.extra.label_tag }}: {{ term.name }}{% endblock title %}
 
 {% block header %}
 <div class="page-header">
@@ -9,9 +9,9 @@
 {% endblock header %}
 
 {% block main %}
-<ul>
-{% for page in term.pages %}
-  <li>{{ macro::post_min(page=page) }}</li>
+<ul class="blog-min-list">
+{% for post in term.pages %}
+  <li>{{ macro::post_min(page=post) }}</li>
 {% endfor %}
 </ul>
 {% endblock main %}

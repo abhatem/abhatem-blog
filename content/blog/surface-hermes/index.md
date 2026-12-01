@@ -6,7 +6,7 @@ draft = false
 slug = "surface-hermes"
 
 [taxonomies]
-categories = ["projects"]
+categories = ["tech"]
 tags = ["hermes", "ai", "linux", "tailscale", "homelab"]
 
 [extra]

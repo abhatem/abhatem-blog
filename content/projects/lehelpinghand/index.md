@@ -1,6 +1,6 @@
 +++
 title = "LeHelpingHand: Your Soldering Helper and Our Hugging Face Hackathon Journey"
-description = "LeHelpingHand is a robotic helping hand for soldering, built during the Hugging Face AI Robotics Hackathon in Munich. This the story of how we used LeRobot and SmolVLA to create an intelligent robot that can grab and move printed circuit boards (PCBs)."
+description = "LeHelpingHand is a robotic helping hand for soldering, built during the Hugging Face AI Robotics Hackathon in Munich. This is the story of how we used LeRobot and SmolVLA to create an intelligent robot that can grab and move printed circuit boards (PCBs)."
 date = 2025-06-17
 draft = false
 slug = "lehelpinghand"
@@ -8,16 +8,13 @@ aliases = ["/lehelpinghand/"]
 
 [taxonomies]
 categories = ["projects", "hackathon"]
-tags = ["robotics", "AI", "LeRobot", "SmolVLA", "projects", "hackathon"]
+tags = ["robotics", "ai", "LeRobot", "SmolVLA", "hackathon"]
 
 [extra]
 comments = true
-lang = "pt"
+lang = "en"
 image = "logo.png"
 +++
-
-
-# ** From Zero to PCB Grabbing Robot: Our HuggingFace Hackathon Journey**
 
 ![chilling with the team](team.jpg)
 What an incredible weekend! I just got back from the Munich edition of the **Hugging Face AI Robotics Hackathon**, and my brain is still buzzing. Starting on Saturday morning and sprinting to the finish line by 3 PM on Sunday, my team and I set ourselves a challenge: could we build "LeHelpingHand," a robotic "helping hand" for soldering, one of the most common tasks in electronics?

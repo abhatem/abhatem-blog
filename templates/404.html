@@ -2,14 +2,6 @@
 
 {% block title %}{{ config.title }} - 404{% endblock title %}
 
-{% block navbar %}
-{% for item in config.extra.zola386_menu %}
-<li>
-  <a href="{{ config.base_url }}/{{item.path}}"><span>{{ item.name }}</span></a>
-</li>
-{% endfor %}
-{% endblock %}
-
 {% block header %}
 <div class="alert alert-error navmargin">
   <h1>404 - Not found</h1>
@@ -19,11 +11,13 @@
 {% block main %}
 <p>
   The page you requested was not found.<br>
-  You can try to find it by browsing the menus.
+  You can try to find it by browsing the sections below or using search.
 </p>
 <p>
-  <a href="{{ config.base_url }}" class="btn btn-info" role="button">Home</a>
-  <a href="{{ config.base_url }}/categories" class="btn btn-info" role="button">Categories</a>
-  <a href="{{ config.base_url }}/tags" class="btn btn-info" role="button">Tags</a>
+  <a href="{{ get_url(path='') }}" class="btn btn-info" role="button">Home</a>
+  <a href="{{ get_url(path='projects') }}" class="btn btn-info" role="button">Projects</a>
+  <a href="{{ get_url(path='blog') }}" class="btn btn-info" role="button">Blog</a>
+  <a href="{{ get_url(path='categories') }}" class="btn btn-info" role="button">Categories</a>
+  <a href="{{ get_url(path='tags') }}" class="btn btn-info" role="button">Tags</a>
 </p>
 {% endblock main %}

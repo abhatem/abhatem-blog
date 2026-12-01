@@ -5,40 +5,42 @@
 <head>
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta http-equiv="content-type" content="text/html; charset=utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="{{ get_url(path="site.css", trailing_slash=false) | safe }}">
+  <noscript><style>body { visibility: visible !important; }</style></noscript>
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
-  
-  {% if config.generate_rss %}
-  <link rel="alternate" type="application/rss+xml" title="RSS" href="{{ get_url(path="rss.xml") }}">
+
+  {% if config.generate_feeds %}
+  <link rel="alternate" type="application/atom+xml" title="{{ config.title }} Feed" href="{{ get_url(path=config.feed_filenames[0], trailing_slash=false) | safe }}">
   {% endif %}
 
-  <meta name="description" itemprop="about" content="{{ config.description }}">
+  <meta name="description" itemprop="about" content="{% block metadesc %}{{ config.description }}{% endblock metadesc %}">
   <meta name="keywords" itemprop="keywords" content="{{ config.extra.keywords }}">
   <meta name="author" itemprop="author" content="{{ config.extra.author }}">
   <meta itemprop="headline" content="{{ config.title }}">
   <meta itemprop="copyrightYear" content="{{ config.extra.year }}">
 
-  <link rel="icon" href="{{ get_url(path="images/favicon.ico") }}" type="image/x-icon">
-  <link rel="apple-touch-icon" sizes="180x180" href="{{get_url(path="images/apple-touch-icon.png")}}">
-  <link rel="icon" type="image/png" sizes="32x32" href="{{get_url(path="images/favicon-32x32.png")}}">
-  <link rel="icon" type="image/png" sizes="16x16" href="{{get_url(path="images/favicon-16x16.png")}}">
-  <link rel="manifest" href="{{ get_url(path="images/manifest.json") }}">
+  <link rel="icon" href="{{ get_url(path="images/favicon.ico", trailing_slash=false) }}" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ get_url(path="images/apple-touch-icon.png", trailing_slash=false) }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ get_url(path="images/favicon-32x32.png", trailing_slash=false) }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ get_url(path="images/favicon-16x16.png", trailing_slash=false) }}">
+  <link rel="manifest" href="{{ get_url(path="images/manifest.json", trailing_slash=false) }}">
   <meta name="msapplication-TileColor" content="{{ config.extra.theme_color }}">
-  <meta name="msapplication-TileImage" content="{{ get_url(path="images/ms-icon-144x144.png") }}">
+  <meta name="msapplication-TileImage" content="{{ get_url(path="images/ms-icon-144x144.png", trailing_slash=false) }}">
   <meta name="theme-color" content="{{ config.extra.theme_color }}">
 
   <meta property="og:title" content="{% block ogtitle %}{{ config.title }}{% endblock ogtitle %}">
   <meta property="og:description" content="{% block ogdesc %}{{ config.description }}{% endblock ogdesc %}">
-  <meta property="og:url" content="{% block ogurl %}{{ config.base_url }}{% endblock ogurl%}">
+  <meta property="og:url" content="{% block ogurl %}{{ config.base_url | safe }}{% endblock ogurl %}">
   <meta property="og:site_name" content="{{ config.title }}">
+  <meta property="og:type" content="{% block ogtype %}website{% endblock ogtype %}">
   {% if config.extra.image %}
-  <meta property="og:image" content="{% block ogimg %}{{ config.extra.image }}{% endblock ogimg %}">
+  <meta property="og:image" content="{% block ogimg %}{% if config.extra.image is containing('://') %}{{ config.extra.image }}{% else %}{{ get_url(path=config.extra.image, trailing_slash=false) | safe }}{% endif %}{% endblock ogimg %}">
   {% endif %}
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   {% if config.extra.twitter_user %}
-  <meta name="twitter:site" content="{{ config.extra.twitter_user }}">
-  <meta name="twitter:creator" content="{{ config.extra.twitter_user }}">
+  <meta name="twitter:site" content="@{{ config.extra.twitter_user }}">
+  <meta name="twitter:creator" content="@{{ config.extra.twitter_user }}">
   <meta name="twitter:image:alt" content="{% block ogaltimg %}{{ config.title }}{% endblock ogaltimg %}">
   {% endif %}
 
@@ -58,14 +60,16 @@
   <nav class="navbar navbar-inverse navbar-fixed-top">
     <div class="navbar-inner">
         <div class="container">
-            <button type="button" class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse"></button>
-            <a class="brand" href="{{ config.base_url }}">{{ config.title }}</a>
+            <button type="button" class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse" aria-label="Toggle navigation"></button>
+            <a class="brand" href="{{ get_url(path='') }}">{{ config.title }}</a>
             <div class="nav-collapse collapse">
               <ul class="nav">
                 {% block navbar %}
+                {% set cur = current_path | default(value="") %}
                 {% for item in config.extra.zola386_menu %}
-                <li class="{% if item.path == current_path | replace(from="/", to="") %}active{% endif %}">
-                  <a href="{{ config.base_url }}/{{ item.path }}"><span>{{ item.name }}</span></a>
+                {% set is_active = (item.path == "" and cur == "/") or (item.path != "" and cur is starting_with("/" ~ item.path)) %}
+                <li class="{% if is_active %}active{% endif %}">
+                  <a href="{{ get_url(path=item.path) }}"><span>{{ item.name }}</span></a>
                 </li>
                 {% endfor %}
                 {% endblock %}
@@ -80,87 +84,93 @@
       {% block breadcrumb %}{% endblock breadcrumb %}
       {% block header %}
       <div class="header-container">
-	<img src="http://www.avatarsinpixels.com/minipix/eyJNb3V0aCI6IjQiLCJTaG9lcyI6IjEiLCJQYW50cyI6IjEiLCJUb3AiOiIxMCIsIkJlbHQiOiIxIiwiSmFja2V0IjoiMSIsIkhhaXIiOiI4Iiwic2tpblRvbmUiOiJlYWJlYTAiLCJleWVzVG9uZSI6IjAwMDAwMCIsIm1hc2tUb25lIjoiMDAwMDAwIiwiaGFpclRvbmUiOiI4NjU4MGYiLCJwYW50c1RvbmUiOiI3ZTExYWUiLCJiZWx0VG9uZSI6IjliMzIzMiIsImphY2tldFRvbmUiOiI3ZTExYWUifQ==/1/show.png"></img>
-	<div class="page-header">
-          <h1> {{ config.title }} <small>{{ config.description }}</small></h1>
-	</div>
+        <img src="{{ get_url(path="images/avatar.png", trailing_slash=false) }}" alt="Abdullah Al-Hatem pixel avatar" width="64" height="64">
+        <div class="page-header">
+          <h1>{{ config.title }} <small>{{ config.description }}</small></h1>
+        </div>
       </div>
       {% endblock header %}
       {% block meta %}{% endblock meta %}
     </header>
-    
+
     <div class="row-fluid">
 
-      <div class="span8 bs-docs-sidebar">
+      <div class="span8 main-content">
       {% block main %}
         {% set projects = get_section(path="projects/_index.md") %}
-        {% set blog = get_section(path="blog/_index.md") %}
-
-        <div class="page-header">
-          <h1>Projects <small><a href="{{ config.base_url }}/projects">see all &rarr;</a></small></h1>
-        </div>
-        {% for page in projects.pages | slice(end=3) %}
-          {{ macro::post_max(page=page) }}
+        {% set_global homepage_projects = [] %}
+        {% for post in projects.pages %}
+          {% if post.extra.featured %}
+            {% set_global homepage_projects = homepage_projects | concat(with=post) %}
+          {% endif %}
+        {% endfor %}
+        {% for post in projects.pages %}
+          {% if not post.extra.featured %}
+            {% set_global homepage_projects = homepage_projects | concat(with=post) %}
+          {% endif %}
         {% endfor %}
 
         <div class="page-header">
-          <h1>Blog <small><a href="{{ config.base_url }}/blog">see all &rarr;</a></small></h1>
+          <h1>Projects <small><a href="{{ get_url(path='projects') }}">see all &rarr;</a></small></h1>
         </div>
-        <ul>
-          {% for page in blog.pages | slice(end=6) %}
-            <li>{{ macro::post_min(page=page) }}</li>
+        <div class="projects-grid">
+          {% for post in homepage_projects | slice(end=4) %}
+            {{ macro::post_card_compact(page=post) }}
           {% endfor %}
-        </ul>
+        </div>
       {% endblock main %}
-      </div> <!-- span9 -->
+      </div>
 
       <div class="span4 bs-docs-sidebar">
       {% block sidebar %}
+        {% set cur = current_path | default(value="") %}
+        {% if cur != "/blog/" %}
         {% set blog = get_section(path="blog/_index.md") %}
         <h1>Latest Blog Posts</h1>
         <ul class="nav nav-list bs-docs-sidenav sidebar-blog-posts">
-          {% for page in blog.pages | slice(end=4) %}
+          {% for post in blog.pages | slice(end=5) %}
           <li class="blog-post-card">
-            {% if page.extra.image %}
-              {% if page.extra.image is containing("://") %}
-                <img class="blog-post-thumb" src="{{ page.extra.image }}" alt="">
+            {% if post.extra.image %}
+              {% if post.extra.image is containing("://") %}
+                <img class="blog-post-thumb" src="{{ post.extra.image }}" alt="">
               {% else %}
-                <img class="blog-post-thumb" src="{{ page.permalink | safe }}{{ page.extra.image }}" alt="">
+                <img class="blog-post-thumb" src="{{ post.permalink | safe }}{{ post.extra.image }}" alt="">
               {% endif %}
             {% else %}
-              <img class="blog-post-thumb" src="{{ get_url(path='images/blog-placeholder.svg') }}" alt="">
+              <img class="blog-post-thumb" src="{{ get_url(path='images/blog-placeholder.svg', trailing_slash=false) }}" alt="">
             {% endif %}
             <div class="blog-post-info">
-              <a href="{{ page.permalink }}">{{ page.title }}</a>
-              <span class="blog-post-date">{{ page.date | date(format="%b %Y") }}</span>
+              <a href="{{ post.permalink }}">{{ post.title }}</a>
+              <span class="blog-post-date">{{ post.date | date(format="%b %Y") }}</span>
             </div>
           </li>
           {% endfor %}
-          <li><a href="{{ config.base_url }}/blog"><em>see all &rarr;</em></a></li>
+          <li class="sidebar-see-all"><a href="{{ get_url(path='blog') }}">See all &rarr;</a></li>
         </ul>
         <p></p>
+        {% endif %}
         <h1>Search</h1>
-        <form class="form-search">
-          <input id="search" type="text" class="input-large search-query">
+        <form class="form-search" id="search-form">
+          <input id="search" type="search" class="search-query" placeholder="Search posts..." aria-label="Search posts">
         </form>
-        <div class="search-results">
-          <div class="search-results__items"></div>
+        <div class="search-results" style="display: none;">
+          <ul class="search-results__items"></ul>
         </div>
         <p></p>
         <h1>Categories</h1>
         <ul class="nav nav-list bs-docs-sidenav">
           {% set categories = get_taxonomy(kind="categories") %}
           {% for cat in categories.items %}
-            <li><a href="{{ config.base_url }}/categories/{{ cat.name }}">{{ cat.name }}</a></li>
+            <li><a href="{{ cat.permalink }}">{{ cat.name }} ({{ cat.pages | length }})</a></li>
           {% endfor %}
         </ul>
         <p></p>
         <h1>Tags</h1>
-        <ul class="nav nav-list bs-docs-sidenav">        
+        <ul class="nav nav-list bs-docs-sidenav sidebar-tags">
           {% set tags = get_taxonomy(kind="tags") %}
           {% for tag in tags.items %}
-            <li><a href="{{ config.base_url }}/tags/{{ tag.name }}">{{ tag.name }}</a></li>
-          {% endfor %}    
+            <li><a href="{{ tag.permalink }}">{{ tag.name }}</a></li>
+          {% endfor %}
         </ul>
       {% endblock sidebar %}
       </div>
@@ -171,46 +181,33 @@
   <footer class="container">
     <hr class="soften">
     <p>
-        {{ config.extra.year }} &copy;
-        <a href="{{ config.base_url }}">{{ config.extra.author }}</a>
-        {% if config.extra.twitter_user or config.extra.linkedin_user or config.extra.github_user or config.extra.gitlab_user %}
-        |
-        {% endif %}
-        {% if config.extra.twitter_user %}
-        <a href="https://twitter.com/{{ config.extra.twitter_user }}" target="_blank">Twitter</a>
-        {% endif %}
-        {% if config.extra.linkedin_user %}
-        <a href="https://linkedin.com/in/{{ config.extra.linkedin_user }}" target="_blank">Linkedin</a>
-        {% endif %}
-        {% if config.extra.github_user %}
-        <a href="https://github.com/{{ config.extra.github_user }}" target="_blank">GitHub</a>
-        {% endif %}
-        {% if config.extra.gitlab_user %}
-        <a href="https://gitlab.com/{{ config.extra.gitlab_user }}" target="_blank">GitLab</a>
-        {% endif %}
-        |
-        {# Built on <a href="https://getzola.org" target="_blank">Zola</a> #}
+      {{ config.extra.year }} &copy;
+      <a href="{{ get_url(path='') }}">{{ config.extra.author }}</a>
+      {% if config.extra.github_user %}
+        | <a href="https://github.com/{{ config.extra.github_user }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      {% endif %}
+      {% if config.extra.linkedin_user %}
+        | <a href="https://linkedin.com/in/{{ config.extra.linkedin_user }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      {% endif %}
+      {% if config.extra.twitter_user %}
+        | <a href="https://twitter.com/{{ config.extra.twitter_user }}" target="_blank" rel="noopener noreferrer">Twitter</a>
+      {% endif %}
+      {% if config.extra.gitlab_user %}
+        | <a href="https://gitlab.com/{{ config.extra.gitlab_user }}" target="_blank" rel="noopener noreferrer">GitLab</a>
+      {% endif %}
+      {% if config.generate_feeds %}
+        | <a href="{{ get_url(path=config.feed_filenames[0], trailing_slash=false) | safe }}">Feed</a>
+      {% endif %}
     </p>
   </footer>
 
   <script src="{{ get_url(path="js/jquery.js", trailing_slash=false) | safe }}"></script>
+  <script src="{{ get_url(path="js/zola.386.js", trailing_slash=false) | safe }}"></script>
   <script src="{{ get_url(path="js/bootstrap-386.js", trailing_slash=false) | safe }}"></script>
   <script src="{{ get_url(path="js/bootstrap-transition.js", trailing_slash=false) | safe }}"></script>
-  <script src="{{ get_url(path="js/bootstrap-alert.js", trailing_slash=false) | safe }}"></script>
-  <script src="{{ get_url(path="js/bootstrap-modal.js", trailing_slash=false) | safe }}"></script>
-  <script src="{{ get_url(path="js/bootstrap-dropdown.js", trailing_slash=false) | safe }}"></script>
-  <script src="{{ get_url(path="js/bootstrap-scrollspy.js", trailing_slash=false) | safe }}"></script>
-  <script src="{{ get_url(path="js/bootstrap-tab.js", trailing_slash=false) | safe }}"></script>
-  <script src="{{ get_url(path="js/bootstrap-tooltip.js", trailing_slash=false) | safe }}"></script>
-  <script src="{{ get_url(path="js/bootstrap-popover.js", trailing_slash=false) | safe }}"></script>
-  <script src="{{ get_url(path="js/bootstrap-button.js", trailing_slash=false) | safe }}"></script>
   <script src="{{ get_url(path="js/bootstrap-collapse.js", trailing_slash=false) | safe }}"></script>
-  <script src="{{ get_url(path="js/bootstrap-carousel.js", trailing_slash=false) | safe }}"></script>
-  <script src="{{ get_url(path="js/bootstrap-typeahead.js", trailing_slash=false) | safe }}"></script>
-  <script src="{{ get_url(path="js/bootstrap-affix.js", trailing_slash=false) | safe }}"></script>
-  <script src="{{ get_url(path="js/zola.386.js", trailing_slash=false) | safe }}"></script>
-  <script src="{{ get_url(path="js/search.js", trailing_slash=false) | safe }}"></script>
   <script src="{{ get_url(path="elasticlunr.min.js", trailing_slash=false) | safe }}"></script>
   <script src="{{ get_url(path="search_index.en.js", trailing_slash=false) | safe }}"></script>
+  <script src="{{ get_url(path="js/search.js", trailing_slash=false) | safe }}"></script>
 </body>
 </html>

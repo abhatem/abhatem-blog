@@ -7,14 +7,14 @@ default_language = "en"
 title = "abhatem.com"
 description = "Tinkering the night away 👨‍💻"
 
-#highlight_code = true
 compile_sass = true
-#generate_rss = true
+generate_feeds = true
+feed_filenames = ["atom.xml"]
 build_search_index = true
 
 taxonomies = [
-  { name = "categories", rss = true },
-  { name = "tags", rss = true },
+  { name = "categories", feed = true },
+  { name = "tags", feed = true },
 ]
 
 [markdown]
@@ -27,9 +27,9 @@ style = "inline"
 
 [extra]
 author = "Abdullah Al-Hatem"
-year = "2025"
+year = "2026"
 
-keywords = "zola, theme, retro, hacking"
+keywords = "robotics, embedded systems, AI, homelab, software engineering, Abdullah Al-Hatem"
 theme_color = "#000084"
 zola386_menu = [
   { path = "", name = "Home" },
@@ -45,7 +45,7 @@ zola386_menu = [
 # disqus = "disqus-user"
 
 ### SOCIAL MEDIA
-image = "https://raw.githubusercontent.com/lopes/zola.386/master/screenshot.png"
+image = "images/android-chrome-512x512.png"
 twitter_user = "abhatem2689"
 linkedin_user = "abhatem"
 github_user = "abhatem"

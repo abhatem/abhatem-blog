@@ -101,22 +101,19 @@ is now the source of truth. To add a project, drop a page bundle under
 ### Current content inventory
 | File (page bundle)                                      | Live URL                                  | categories          | Section  |
 |--------------------------------------------------------|-------------------------------------------|---------------------|----------|
-| `projects/RoboLens/index.md`                           | `/projects/robolens/`                     | projects            | Projects |
-| `projects/lehelpinghand/index.md`                      | `/projects/lehelpinghand/`                | projects, hackathon | Projects |
+| `projects/personal-ai-agent-stack/index.md`            | `/projects/personal-ai-agent-stack/`      | projects            | Projects |
 | `projects/talking_cat/index.md`                        | `/projects/talking-cat/`                  | projects            | Projects |
+| `projects/lehelpinghand/index.md`                      | `/projects/lehelpinghand/`                | projects, hackathon | Projects |
+| `projects/RoboLens/index.md`                           | `/projects/robolens/`                     | projects            | Projects |
+| `blog/surface-hermes/index.md`                         | `/blog/surface-hermes/`                   | tech                | Blog     |
+| `blog/parsec-setup/index.md`                           | `/blog/parsec-setup/`                     | tech                | Blog     |
 | `blog/cmake_build_for_cyclone_physics/index.md`        | `/blog/cmake-build-for-cyclone-physics/`  | showing off         | Blog     |
 | `blog/window_managers/index.md`                        | `/blog/window-managers/`                  | takes               | Blog     |
-| `blog/parsec-setup/index.md`                           | `/blog/parsec-setup/`                     | tech                | Blog     |
 | `blog/emacs_post/index.md`                             | `/blog/emacs-vscode-journey/`             | takes               | Blog     |
 | `pages/about.md`                                        | `/about/` (via `path="about"`)            | —                   | Page     |
 
 Every moved post carries an `aliases = ["/old-flat-url/"]` line so its previous
 top-level URL 301-redirects to the new nested one.
-
-> Content hygiene aside: `blog/cmake_build_for_cyclone_physics/` contains the
-> *same image assets* as `blog/window_managers/` (gifs, `window_bush.png`, etc.)
-> — likely an old copy-paste artifact. Not load-bearing, but worth a cleanup
-> someday.
 
 ---
 
@@ -146,26 +143,29 @@ templates/
 ### Template inheritance & lookup facts that matter
 - **`index.html` is the base** that every other template `extends`. It owns the
   `<html>`, nav bar, the `header`/`meta`/`breadcrumb`/`main`/`sidebar` blocks,
-  and the footer.
-- Zola renders the **root section** (`content/_index.md`) with `index.html`.
-  Any **other section** (`content/<x>/_index.md`) renders with `section.html`
-  **which does not exist yet** — so creating subsections requires adding a
-  `templates/section.html` (or per-section `template = ...`).
-- The sidebar (search box + Categories + Tags lists) lives in `index.html`'s
-  `block sidebar` and is inherited everywhere.
+  and the footer. Its default `block main` renders a 2×2 compact grid of
+  projects (`post_card_compact`), prioritizing any project with
+  `extra.featured = true` (e.g., RoboLens) and supporting optional
+  `extra.image_position` for thumbnail crop alignment.
+- Zola renders the **root section** (`content/_index.md`) with `index.html`,
+  and subsections (`projects/`, `blog/`) with `templates/section.html`.
+- The sidebar (Latest Blog Posts on non-`/blog/` pages + Search + Categories +
+  compact Tags) lives in `index.html`'s `block sidebar` and is inherited
+  everywhere.
 - The nav menu is driven by `config.extra.zola386_menu` (a list of
-  `{ path, name }`). It's rendered in `index.html`'s `block navbar`.
+  `{ path, name }`). It's rendered in `index.html`'s `block navbar` using
+  `get_url(path=item.path)`.
 
 ### Known template gotchas (do not propagate these into new code)
 - **Card thumbnails use `page.permalink ~ page.extra.image`** in `post_max`
-  (with a `containing("://")` branch for full URLs). This was changed from the
-  old slug-based `get_url(path=page.slug)`, which 404'd once posts moved into
-  subsections — don't revert it.
-- `macros.html` has a stray `c` after `{% if page.extra.author %}` (line ~14) —
-  harmless typo that prints a literal "c".
-- `config.toml` `base_url` has a trailing slash, and the nav builds links as
-  `{{ config.base_url }}/{{ item.path }}` → produces a harmless `//` double
-  slash. Don't "fix" by adding more slashes elsewhere.
+  and `post_card_compact` (with a `containing("://")` branch for full URLs).
+  Never revert to slug-based `get_url(path=page.slug)`.
+- **Avoid naming sidebar loop variables `page`** in `index.html` — it collides
+  with the outer `page` context on detail pages and causes Tera to fall back to
+  the open page's `page.extra.image`. Always use `post` in sidebar/section loops.
+- **Always use `.permalink` for taxonomy links** (`cat.permalink` / `tag.permalink`),
+  never raw `cat.name` / `tag.name`, because Zola slugifies spaces and symbols
+  (e.g. `showing off` → `/categories/showing-off/`, `c++` → `/tags/c/`).
 
 ---
 
@@ -184,11 +184,11 @@ templates/
    `cmake_build_for_cyclone_physics` is served at
    `/cmake-build-for-cyclone-physics/` (hyphens), **not** the underscore form.
    When writing `aliases`, match the *hyphenated* old URL, not the raw slug.
-4. **`generate_rss` is commented out** in `config.toml`, but taxonomies declare
-   `rss = true`, so only per-taxonomy feeds generate. Enable `generate_rss` for
-   a site-wide feed.
+4. **Site-wide Atom feed** is enabled via `generate_feeds = true` and
+   `feed_filenames = ["atom.xml"]` in `config.toml` (with per-taxonomy
+   `feed = true`).
 5. **Search index** (`build_search_index = true`) is rebuilt on every build;
-   `search_index.en.js` + `elasticlunr.min.js` are loaded in `index.html`.
+   `elasticlunr.min.js` and `search_index.en.js` must load before `js/search.js`.
 
 ---
 

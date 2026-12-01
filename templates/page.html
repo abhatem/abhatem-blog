@@ -1,28 +1,36 @@
 {% extends "index.html" %}
 
-{% block title %}{{ config.title}} - {{ page.title }}{% endblock title %}
+{% block title %}{{ config.title }} - {{ page.title }}{% endblock title %}
+{% block metadesc %}{% if page.description %}{{ page.description }}{% else %}{{ config.description }}{% endif %}{% endblock metadesc %}
 
-{% block ogtitle %}{{ config.title}} - {{ page.title }}{% endblock ogtitle %}
-{% block ogdesc %}{{ page.description }}{% endblock ogdesc %}
-{% block ogurl %}{% if page.slug %}{{ config.base_url }}/{{ page.slug }}{% endif %}{% endblock ogurl %}
-{% block ogimg %}{% if page.extra.image %}{{ page.extra.image }}{% endif %}{% endblock ogimg %}
+{% block ogtitle %}{{ config.title }} - {{ page.title }}{% endblock ogtitle %}
+{% block ogdesc %}{% if page.description %}{{ page.description }}{% else %}{{ config.description }}{% endif %}{% endblock ogdesc %}
+{% block ogurl %}{{ page.permalink | safe }}{% endblock ogurl %}
+{% block ogtype %}article{% endblock ogtype %}
+{% block ogimg %}{% if page.extra.image %}{% if page.extra.image is containing('://') %}{{ page.extra.image }}{% else %}{{ page.permalink | safe }}{{ page.extra.image }}{% endif %}{% elif config.extra.image %}{% if config.extra.image is containing('://') %}{{ config.extra.image }}{% else %}{{ get_url(path=config.extra.image, trailing_slash=false) | safe }}{% endif %}{% endif %}{% endblock ogimg %}
+{% block ogaltimg %}{{ page.title }}{% endblock ogaltimg %}
 
 
 {% block breadcrumb %}
 <p class="lead">
   <span>&gt;&gt;</span>
-  <a href="{{ config.base_url }}">Home</a>
-  {% if page.taxonomies %}
-    <span class="divider">/</span>
+  <a href="{{ get_url(path='') }}">Home</a>
+  {% if page.taxonomies and (page.taxonomies.categories or page.taxonomies.tags) %}
     {% if page.taxonomies.categories %}
-    <a class="category" href="{{ get_taxonomy_url(kind="categories", name=page.taxonomies.categories[0]) }}">{{ page.taxonomies.categories[0] }}</a>
+    <span class="divider">/</span>
+    {% for cat in page.taxonomies.categories %}
+      <a class="category" href="{{ get_taxonomy_url(kind="categories", name=cat) }}">{{ cat }}</a>{% if not loop.last %}, {% endif %}
+    {% endfor %}
     {% endif %}
     {% if page.taxonomies.tags %}
     <span class="divider">/</span>
       {% for tag in page.taxonomies.tags %}
-        <a href="{{ get_taxonomy_url(kind="tags", name=tag) }}">{{ tag }}</a>{% if page.taxonomies.tags | length > 1 %}{% if loop.index != page.taxonomies.tags | length %},{% endif %}{% endif %}
+        <a href="{{ get_taxonomy_url(kind="tags", name=tag) }}">{{ tag }}</a>{% if not loop.last %}, {% endif %}
       {% endfor %}
     {% endif %}
+  {% else %}
+    <span class="divider">/</span>
+    <span>{{ page.title }}</span>
   {% endif %}
 </p>
 {% endblock breadcrumb %}
@@ -34,6 +42,7 @@
 {% endblock header %}
 
 {% block meta %}
+{% if page.date %}
 <p class="text-right">
   <span class="label label-success">
     &becaus;
@@ -46,10 +55,24 @@
   <span class="label label-success">&there4; {{ page.date }}</span>
   <span class="label label-success">&infin; {{ page.reading_time }}'</span>
 </p>
+{% endif %}
 {% endblock meta %}
 
 {% block main %}
+<article class="post-body">
 {{ page.content | safe }}
+</article>
+
+{% if page.date %}
+<div class="post-reply-cta">
+  <hr class="soften">
+  <p>
+    Thoughts, questions, or feedback? Reach out on
+    {% if config.extra.github_user %}<a href="https://github.com/{{ config.extra.github_user }}" target="_blank" rel="noopener noreferrer">GitHub</a>{% endif %}{% if config.extra.linkedin_user %}, <a href="https://linkedin.com/in/{{ config.extra.linkedin_user }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>{% endif %}{% if config.extra.twitter_user %}, or <a href="https://twitter.com/{{ config.extra.twitter_user }}" target="_blank" rel="noopener noreferrer">Twitter</a>{% endif %}.
+  </p>
+</div>
+{% endif %}
+
 {% if config.extra.disqus and page.extra.comments %}
 <div id="disqus">
   <div id="disqus_thread"></div>
