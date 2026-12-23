@@ -107,7 +107,6 @@ is now the source of truth. To add a project, drop a page bundle under
 | `projects/RoboLens/index.md`                           | `/projects/robolens/`                     | projects            | Projects |
 | `blog/surface-hermes/index.md`                         | `/blog/surface-hermes/`                   | tech                | Blog     |
 | `blog/parsec-setup/index.md`                           | `/blog/parsec-setup/`                     | tech                | Blog     |
-| `blog/cmake_build_for_cyclone_physics/index.md`        | `/blog/cmake-build-for-cyclone-physics/`  | showing off         | Blog     |
 | `blog/window_managers/index.md`                        | `/blog/window-managers/`                  | takes               | Blog     |
 | `blog/emacs_post/index.md`                             | `/blog/emacs-vscode-journey/`             | takes               | Blog     |
 | `pages/about.md`                                        | `/about/` (via `path="about"`)            | —                   | Page     |
