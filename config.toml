@@ -29,11 +29,12 @@ style = "inline"
 author = "Abdullah Al-Hatem"
 year = "2026"
 
-keywords = "robotics, embedded systems, AI, homelab, software engineering, Abdullah Al-Hatem"
+keywords = "robotics, embedded systems, AI, homelab, indie games, gamedev, software engineering, Abdullah Al-Hatem"
 theme_color = "#000084"
 zola386_menu = [
   { path = "", name = "Home" },
   { path = "projects", name = "Projects" },
+  { path = "games", name = "Games" },
   { path = "blog", name = "Blog" },
   { path = "about", name = "About" },
 ]

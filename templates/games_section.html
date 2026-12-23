@@ -1,0 +1,42 @@
+{% extends "index.html" %}
+
+{% block title %}{{ config.title }} - {{ section.title }}{% endblock title %}
+{% block metadesc %}{% if section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}{% endblock metadesc %}
+
+{% block ogtitle %}{{ config.title }} - {{ section.title }}{% endblock ogtitle %}
+{% block ogdesc %}{% if section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}{% endblock ogdesc %}
+{% block ogurl %}{{ section.permalink | safe }}{% endblock ogurl %}
+
+{% block breadcrumb %}
+<p class="lead">
+  <span>&gt;&gt;</span>
+  <a href="{{ get_url(path='') }}">Home</a>
+  <span class="divider">/</span>
+  <span>{{ section.title }}</span>
+</p>
+{% endblock breadcrumb %}
+
+{% block header %}
+<div class="page-header">
+  <h1>{{ section.title }} <small>{{ section.description }}</small></h1>
+</div>
+{% endblock header %}
+
+{% block main %}
+  {% set games_list = paginator.pages %}
+  {% if games_list | length == 1 %}
+    <div class="games-shelf games-shelf--single">
+      {% for game in games_list %}
+        {{ macro::game_card(page=game, wide=true) }}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="games-shelf">
+      {% for game in games_list %}
+        {{ macro::game_card(page=game) }}
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {{ macro::paginator(ref=paginator, extra=config.extra) }}
+{% endblock main %}

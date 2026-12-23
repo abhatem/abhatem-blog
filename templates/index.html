@@ -114,6 +114,7 @@
       {% block meta %}{% endblock meta %}
     </header>
 
+    {% block content_layout %}
     <div class="row-fluid">
 
       <div class="span8 main-content">
@@ -139,6 +140,38 @@
             {{ macro::post_card_compact(page=post) }}
           {% endfor %}
         </div>
+
+        {% set games = get_section(path="games/_index.md") %}
+        {% if games.pages | length > 0 %}
+        {% set_global homepage_games = [] %}
+        {% for game in games.pages %}
+          {% if game.extra.featured %}
+            {% set_global homepage_games = homepage_games | concat(with=game) %}
+          {% endif %}
+        {% endfor %}
+        {% for game in games.pages %}
+          {% if not game.extra.featured %}
+            {% set_global homepage_games = homepage_games | concat(with=game) %}
+          {% endif %}
+        {% endfor %}
+
+        <div class="page-header">
+          <h1>Games <small><a href="{{ get_url(path='games') }}">see all &rarr;</a></small></h1>
+        </div>
+        {% if homepage_games | length == 1 %}
+        <div class="games-shelf games-shelf--single">
+          {% for game in homepage_games %}
+            {{ macro::game_card(page=game, wide=true) }}
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="games-shelf">
+          {% for game in homepage_games | slice(end=4) %}
+            {{ macro::game_card(page=game) }}
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% endif %}
       {% endblock main %}
       </div>
 
@@ -197,6 +230,7 @@
       </div>
 
     </div> <!-- row -->
+    {% endblock content_layout %}
   </div> <!-- container navmargin -->
 
   <footer class="container">

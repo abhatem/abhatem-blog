@@ -115,6 +115,12 @@ footer.container {
     font-size: 15px;
     line-height: 1.3;
   }
+
+  .post-meta__pill--accent {
+    background: #fefe54;
+    border-color: #ffffff;
+    color: #000000;
+  }
 }
 
 // Improve contrast of "see all ->" links inside cyan .page-header bars
@@ -245,6 +251,352 @@ footer.container {
 
   .project-tile__footer {
     padding: 8px 14px 14px;
+  }
+}
+
+// Games shelf (2-column catalog + wide single-game featured banner)
+.games-shelf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.games-shelf--single {
+  grid-template-columns: 1fr;
+}
+
+.game-tile {
+  display: flex;
+  flex-direction: column;
+  background: #000066;
+  border: 2px solid #bbbbbb;
+  box-shadow: 6px 6px 0 #000000;
+  min-width: 0;
+
+  .game-tile__thumb-link {
+    position: relative;
+    display: block;
+    background: #090d12;
+    border-bottom: 2px solid #bbbbbb;
+
+    &:hover {
+      background: #090d12;
+    }
+  }
+
+  .game-tile__thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .game-tile__status {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: #000000;
+    border: 1px solid #fefe54;
+    color: #fefe54;
+    padding: 1px 7px;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+
+  .game-tile__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 14px 16px;
+    min-width: 0;
+  }
+
+  .game-tile__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 13px;
+    color: #00dddd;
+    margin-bottom: 6px;
+  }
+
+  .game-tile__title {
+    white-space: normal;
+    text-align: left;
+    font-size: 20px;
+    line-height: 1.25;
+    margin: 0 0 8px;
+
+    a {
+      color: #fefe54;
+
+      &:hover,
+      &:focus {
+        color: #ffffff;
+        background-color: #00aaaa;
+      }
+    }
+  }
+
+  .game-tile__desc {
+    font-size: 15px;
+    line-height: 1.4;
+    color: #dddddd;
+    margin: 0 0 14px;
+    flex: 1;
+  }
+
+  .game-tile__footer {
+    margin-top: auto;
+  }
+
+  .game-tile__play-btn {
+    color: #000000;
+  }
+}
+
+.game-tile--wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+
+  .game-tile__thumb-link {
+    border-bottom: 0;
+    border-right: 2px solid #bbbbbb;
+    height: 100%;
+  }
+
+  .game-tile__thumb {
+    height: 100%;
+    min-height: 210px;
+  }
+}
+
+// Full-width Game Theater Stage
+.game-stage-shell {
+  background: #090d12;
+  border: 2px solid #bbbbbb;
+  box-shadow: 6px 6px 0 #000000;
+  margin-bottom: 22px;
+}
+
+.game-stage-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 12px;
+  background: #00aaaa;
+  border-bottom: 2px solid #bbbbbb;
+  color: #000000;
+
+  .game-stage-bar__title {
+    font-size: 15px;
+    letter-spacing: 0.4px;
+    color: #000000;
+  }
+
+  .game-stage-bar__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+.game-stage-btn {
+  display: inline-block;
+  padding: 2px 10px;
+  background: #000084;
+  border: 1px solid #000000;
+  box-shadow: 2px 2px 0 #000000;
+  color: #fefe54 !important;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.35;
+  cursor: pointer;
+  text-decoration: none !important;
+
+  &:hover,
+  &:focus {
+    background: #fefe54;
+    color: #000000 !important;
+  }
+}
+
+.game-mobile-notice {
+  display: none;
+  padding: 10px 14px;
+  background: #000066;
+  border-bottom: 2px solid #00aaaa;
+  color: #fefe54;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+@media (pointer: coarse) {
+  .game-mobile-notice {
+    display: block;
+  }
+}
+
+.game-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 78vh;
+  background: #090d12;
+  overflow: hidden;
+}
+
+.game-viewport__frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #090d12;
+}
+
+.game-poster {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  .game-poster__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .game-poster__scrim {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    text-align: center;
+    background: rgba(0, 0, 28, 0.56);
+  }
+
+  .game-poster__cta {
+    padding: 12px 22px;
+    font-size: 20px;
+    border: 2px solid #ffffff;
+    box-shadow: 6px 6px 0 #000000;
+    color: #000000;
+    cursor: pointer;
+  }
+
+  .game-poster__hint {
+    margin: 0;
+    padding: 3px 10px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid #00aaaa;
+    color: #e0e0e0;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+}
+
+// Controls & Links panels beneath the player
+.game-info-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.game-panel {
+  background: #000066;
+  border: 2px solid #bbbbbb;
+  box-shadow: 6px 6px 0 #000000;
+  padding: 16px 20px;
+  color: #e0e0e0;
+
+  .game-panel__title {
+    white-space: normal;
+    text-align: left;
+    color: #ffff55;
+    font-size: 18px;
+    line-height: 1.3;
+    margin: 0 0 12px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #00aaaa;
+  }
+}
+
+.game-controls-list,
+.game-links-list {
+  margin: 0 0 0 18px;
+  padding: 0;
+
+  li {
+    list-style: square;
+    line-height: 1.5;
+    margin-bottom: 6px;
+    font-size: 15px;
+  }
+}
+
+.game-links-list {
+  margin-bottom: 14px;
+
+  a {
+    color: #fefe54;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover,
+    &:focus {
+      color: #000000;
+      background-color: #fefe54;
+    }
+  }
+}
+
+.game-save-note {
+  margin: 0;
+  padding: 8px 10px;
+  background: #00004d;
+  border-left: 4px solid #00aaaa;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #dddddd;
+}
+
+// Screenshot gallery inside game articles
+.post-body .game-screenshots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 22px;
+
+  figure {
+    margin: 0;
+    background: #00004d;
+    border: 2px solid #888888;
+    padding: 6px;
+  }
+
+  img {
+    margin: 0 0 6px;
+    width: 100%;
+    max-height: none;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 0;
+  }
+
+  figcaption {
+    font-size: 13px;
+    line-height: 1.35;
+    color: #00dddd;
   }
 }
 
@@ -650,6 +1002,38 @@ footer.container {
   .projects-grid {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+
+  .games-shelf {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .game-tile--wide {
+    grid-template-columns: 1fr;
+
+    .game-tile__thumb-link {
+      border-right: 0;
+      border-bottom: 2px solid #bbbbbb;
+    }
+  }
+
+  .game-mobile-notice {
+    display: block;
+  }
+
+  .game-poster .game-poster__cta {
+    padding: 9px 14px;
+    font-size: 16px;
+  }
+
+  .game-info-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .post-body .game-screenshots {
+    grid-template-columns: 1fr;
   }
 
   .home-intro {

@@ -56,11 +56,14 @@ keys (and the old `kronuz` theme) no longer exist.
 
 ## 3. Content model (important — read before editing content)
 
-**Content is split into two sections: `projects/` and `blog/`.** Each has its
-own `_index.md` (paginated, `sort_by = "date"`, `template = "section.html"`,
-`page_template = "page.html"`). The root `content/_index.md` is now a thin
+**Content is split into three sections: `projects/`, `games/`, and `blog/`.**
+`projects/` and `blog/` use `template = "section.html"` and
+`page_template = "page.html"`. `games/` uses `template = "games_section.html"`
+(retro game-shelf grid) and `page_template = "game.html"` (full-width
+Click-to-Play theater stage embedding external builds from
+`https://play.abhatem.com/<slug>/`). The root `content/_index.md` is a thin
 landing page (no pagination) rendered by `index.html`, which surfaces the latest
-from both sections via `get_section`.
+from these sections via `get_section`.
 
 > History: until the projects/blog split, *all* posts lived in the root section
 > and "project vs blog" was distinguished only by the `categories = ["projects"]`

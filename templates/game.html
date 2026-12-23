@@ -1,0 +1,205 @@
+{% extends "index.html" %}
+
+{% block title %}{{ config.title }} - {{ page.title }}{% endblock title %}
+{% block metadesc %}{% if page.description %}{{ page.description }}{% else %}{{ config.description }}{% endif %}{% endblock metadesc %}
+
+{% block ogtitle %}{{ config.title }} - {{ page.title }}{% endblock ogtitle %}
+{% block ogdesc %}{% if page.description %}{{ page.description }}{% else %}{{ config.description }}{% endif %}{% endblock ogdesc %}
+{% block ogurl %}{{ page.permalink | safe }}{% endblock ogurl %}
+{% block ogtype %}website{% endblock ogtype %}
+{% block ogimg %}{% if page.extra.image %}{% if page.extra.image is containing('://') %}{{ page.extra.image }}{% else %}{{ page.permalink | safe }}{{ page.extra.image }}{% endif %}{% elif config.extra.image %}{% if config.extra.image is containing('://') %}{{ config.extra.image }}{% else %}{{ get_url(path=config.extra.image, trailing_slash=false) | safe }}{% endif %}{% endif %}{% endblock ogimg %}
+{% block ogaltimg %}{{ page.title }}{% endblock ogaltimg %}
+
+{% block breadcrumb %}
+<p class="lead">
+  <span>&gt;&gt;</span>
+  <a href="{{ get_url(path='') }}">Home</a>
+  <span class="divider">/</span>
+  <a href="{{ get_url(path='games') }}">Games</a>
+  <span class="divider">/</span>
+  <span>{{ page.title }}</span>
+</p>
+{% endblock breadcrumb %}
+
+{% block header %}
+<div class="page-header">
+  <h1>{{ page.title }}{% if page.extra.genre %} <small>{{ page.extra.genre }}</small>{% endif %}</h1>
+</div>
+{% endblock header %}
+
+{% block meta %}
+<div class="post-meta">
+  {% if page.extra.status %}
+  <span class="post-meta__pill post-meta__pill--accent">&#9654; {{ page.extra.status }}</span>
+  {% endif %}
+  {% if page.extra.playtime %}
+  <span class="post-meta__pill">Playtime: {{ page.extra.playtime }}</span>
+  {% endif %}
+  {% if page.extra.engine %}
+  <span class="post-meta__pill">Engine: {{ page.extra.engine }}</span>
+  {% endif %}
+  {% if page.extra.download_size %}
+  <span class="post-meta__pill">Web build: {{ page.extra.download_size }}</span>
+  {% endif %}
+  {% if page.date %}
+  <span class="post-meta__pill">&there4; {{ page.date }}</span>
+  {% endif %}
+</div>
+{% endblock meta %}
+
+{% block content_layout %}
+<div class="row-fluid">
+  <div class="span12 main-content game-theater-page">
+
+    {% if page.extra.play_url %}
+    <section class="game-stage-shell" aria-label="Play {{ page.title }}">
+      <div class="game-stage-bar">
+        <span class="game-stage-bar__title">C:\GAMES\{{ page.slug | upper }}\PLAY.EXE</span>
+        <div class="game-stage-bar__actions">
+          <button type="button" class="game-stage-btn" id="game-reload-btn" style="display: none;">Reload</button>
+          <button type="button" class="game-stage-btn" id="game-fullscreen-btn" style="display: none;">Fullscreen</button>
+          <a class="game-stage-btn" href="{{ page.extra.play_url | safe }}" target="_blank" rel="noopener noreferrer">Pop Out &nearr;</a>
+        </div>
+      </div>
+
+      {% if page.extra.desktop_recommended %}
+      <div class="game-mobile-notice" role="note">
+        <strong>Desktop recommended:</strong> {{ page.title }} uses keyboard + mouse controls and desktop WebGL shaders. You can still inspect screenshots below or open the direct build link on a desktop browser.
+      </div>
+      {% endif %}
+
+      <div
+        class="game-viewport"
+        id="game-viewport"
+        data-play-url="{{ page.extra.play_url | safe }}"
+        data-title="{{ page.title }}"
+        {% if page.extra.aspect_ratio %}style="aspect-ratio: {{ page.extra.aspect_ratio }};"{% endif %}
+      >
+        <div class="game-poster" id="game-poster">
+          {% if page.extra.image %}
+            {% if page.extra.image is containing("://") %}
+              <img class="game-poster__img" src="{{ page.extra.image }}" alt="{{ page.title }} cover art">
+            {% else %}
+              <img class="game-poster__img" src="{{ page.permalink | safe }}{{ page.extra.image }}" alt="{{ page.title }} cover art">
+            {% endif %}
+          {% endif %}
+          <div class="game-poster__scrim">
+            <button type="button" class="btn btn-warning btn-large game-poster__cta" id="game-launch-btn">
+              &#9654; PLAY {{ page.title | upper }} IN BROWSER
+            </button>
+            <p class="game-poster__hint">
+              {% if page.extra.download_size %}Loads {{ page.extra.download_size }} WebGL build on demand{% else %}Loads browser build on demand{% endif %}
+              {% if page.extra.desktop_recommended %} &middot; Keyboard &amp; Mouse{% endif %}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if page.extra.controls or page.extra.itch_url or page.extra.steam_url or page.extra.github_url or page.extra.devlog_url %}
+    <section class="game-info-grid" aria-label="Game controls and links">
+      {% if page.extra.controls %}
+      <div class="game-panel">
+        <h2 class="game-panel__title">Controls</h2>
+        <ul class="game-controls-list">
+          {% for item in page.extra.controls %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <div class="game-panel">
+        <h2 class="game-panel__title">Details &amp; Links</h2>
+        <ul class="game-links-list">
+          {% if page.extra.play_url %}
+          <li><a href="{{ page.extra.play_url | safe }}" target="_blank" rel="noopener noreferrer">Direct Full-Tab Link (play.abhatem.com) &nearr;</a></li>
+          {% endif %}
+          {% if page.extra.itch_url %}
+          <li><a href="{{ page.extra.itch_url | safe }}" target="_blank" rel="noopener noreferrer">Download Desktop Builds on itch.io &nearr;</a></li>
+          {% endif %}
+          {% if page.extra.steam_url %}
+          <li><a href="{{ page.extra.steam_url | safe }}" target="_blank" rel="noopener noreferrer">Wishlist on Steam &nearr;</a></li>
+          {% endif %}
+          {% if page.extra.devlog_url %}
+          <li><a href="{{ page.extra.devlog_url | safe }}">Read the Making-Of Devlog &rarr;</a></li>
+          {% endif %}
+          {% if page.extra.github_url %}
+          <li><a href="{{ page.extra.github_url | safe }}" target="_blank" rel="noopener noreferrer">Source Code on GitHub &nearr;</a></li>
+          {% endif %}
+          <li><a href="{{ get_url(path='games') }}">&larr; Back to all games</a></li>
+        </ul>
+        <p class="game-save-note">
+          Progress saves locally inside your browser storage (IndexedDB). Press <code>Esc</code> at any time to release the mouse cursor or pause.
+        </p>
+      </div>
+    </section>
+    {% endif %}
+
+    <article class="post-body game-article">
+      {{ page.content | safe }}
+    </article>
+
+    <div class="post-reply-cta">
+      <p>
+        Played {{ page.title }}? Found a bug or have feedback? Reach out on
+        {% if config.extra.linkedin_user %}<a href="https://linkedin.com/in/{{ config.extra.linkedin_user }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>{% endif %}{% if config.extra.github_user %}, <a href="https://github.com/{{ config.extra.github_user }}" target="_blank" rel="noopener noreferrer">GitHub</a>{% endif %}{% if config.extra.twitter_user %}, or <a href="https://twitter.com/{{ config.extra.twitter_user }}" target="_blank" rel="noopener noreferrer">Twitter</a>{% endif %}{% if config.extra.email %} (or <a href="mailto:{{ config.extra.email }}">email</a>){% endif %}.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+{% if page.extra.play_url %}
+<script>
+(function() {
+  var viewport = document.getElementById('game-viewport');
+  var launchBtn = document.getElementById('game-launch-btn');
+  var reloadBtn = document.getElementById('game-reload-btn');
+  var fsBtn = document.getElementById('game-fullscreen-btn');
+  if (!viewport || !launchBtn) return;
+
+  var playUrl = viewport.getAttribute('data-play-url');
+  var gameTitle = viewport.getAttribute('data-title') || 'Game';
+  var activeFrame = null;
+
+  function mountGame() {
+    viewport.innerHTML = '';
+    var iframe = document.createElement('iframe');
+    iframe.className = 'game-viewport__frame';
+    iframe.src = playUrl;
+    iframe.title = gameTitle + ' playable web build';
+    iframe.setAttribute('allow', 'fullscreen; autoplay; gamepad; pointer-lock; cross-origin-isolated');
+    iframe.setAttribute('allowfullscreen', '');
+    iframe.setAttribute('tabindex', '0');
+    viewport.appendChild(iframe);
+    activeFrame = iframe;
+    viewport.classList.add('is-playing');
+    if (reloadBtn) reloadBtn.style.display = 'inline-block';
+    if (fsBtn) fsBtn.style.display = 'inline-block';
+    try { iframe.focus(); } catch (e) {}
+  }
+
+  launchBtn.addEventListener('click', mountGame);
+
+  if (reloadBtn) {
+    reloadBtn.addEventListener('click', function() {
+      mountGame();
+    });
+  }
+
+  if (fsBtn) {
+    fsBtn.addEventListener('click', function() {
+      var target = activeFrame || viewport;
+      if (target.requestFullscreen) {
+        target.requestFullscreen();
+      } else if (target.webkitRequestFullscreen) {
+        target.webkitRequestFullscreen();
+      }
+    });
+  }
+})();
+</script>
+{% endif %}
+{% endblock content_layout %}

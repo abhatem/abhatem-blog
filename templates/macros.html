@@ -92,6 +92,40 @@
 {% endmacro post_card_compact %}
 
 
+{% macro game_card(page, wide=false) %}
+<article class="game-tile{% if wide %} game-tile--wide{% endif %}">
+  {% if page.extra.image %}
+  <a href="{{ page.permalink }}" class="game-tile__thumb-link">
+    {% if page.extra.image is containing("://") %}
+      <img class="game-tile__thumb" src="{{ page.extra.image }}" alt="{{ page.title }}" loading="lazy"{% if page.extra.image_position %} style="object-position: {{ page.extra.image_position }};"{% endif %}>
+    {% else %}
+      <img class="game-tile__thumb" src="{{ page.permalink | safe }}{{ page.extra.image }}" alt="{{ page.title }}" loading="lazy"{% if page.extra.image_position %} style="object-position: {{ page.extra.image_position }};"{% endif %}>
+    {% endif %}
+    {% if page.extra.status %}
+      <span class="game-tile__status">{{ page.extra.status }}</span>
+    {% endif %}
+  </a>
+  {% endif %}
+  <div class="game-tile__body">
+    <div class="game-tile__meta">
+      {% if page.extra.genre %}<span>{{ page.extra.genre }}</span>{% endif %}
+      {% if page.extra.playtime %}<span>&middot; {{ page.extra.playtime }}</span>{% endif %}
+      {% if page.extra.engine %}<span>&middot; {{ page.extra.engine }}</span>{% endif %}
+    </div>
+    <h2 class="game-tile__title">
+      <a href="{{ page.permalink }}">{{ page.title }}</a>
+    </h2>
+    {% if page.description %}
+      <p class="game-tile__desc">{{ page.description }}</p>
+    {% endif %}
+    <div class="game-tile__footer">
+      <a href="{{ page.permalink }}" class="btn btn-warning game-tile__play-btn" role="button">&#9654; Play in Browser</a>
+    </div>
+  </div>
+</article>
+{% endmacro game_card %}
+
+
 {% macro paginator(ref, extra) %}
 {% if ref.number_pagers > 1 %}
 <div class="pagination pagination-centered">
