@@ -19,6 +19,8 @@ structural.
 | CSS            | Bootstrap 2-era (`static/css/bootstrap*.css`) + `sass/site.scss` (compiled by Zola → `site.css`) |
 | JS             | jQuery + Bootstrap 2 plugins + Zola search (`elasticlunr`)              |
 | Hosting        | Netlify; auto-deploys on push to `master`. Build command: `zola build`  |
+| DNS            | Cloudflare (Free DNS; domain stays registered on Namecheap). Existing Netlify (`@`, `www`) and Hostinger (`plausible`) records are kept **DNS only (grey cloud)** so SSL renewals work untouched |
+| Game hosting   | Cloudflare R2 bucket `abhatem-play` bound to `play.abhatem.com` (proxied); embedded via Click-to-Play iframe on `/games/<slug>/` |
 | Analytics      | Plausible (self-hosted at `plausible.abhatem.com`), wired in `templates/index.html` |
 | Comments       | Disqus, **disabled** (config `disqus` is commented out); per-page `extra.comments` flag exists but is inert |
 
@@ -94,12 +96,31 @@ image = "logo.png"           # card thumbnail; colocated filename OR full URL
 +++
 ```
 
-### How "project" vs "blog post" is distinguished
-**By which section folder the post lives in** (`content/projects/` vs
-`content/blog/`). The `categories = ["projects"]` taxonomy is still present on
-project posts (and still powers `/categories/projects/`), but folder membership
-is now the source of truth. To add a project, drop a page bundle under
-`content/projects/`; for a blog post, under `content/blog/`.
+### How "project", "game", and "blog post" are distinguished
+**By which section folder the post lives in** (`content/projects/`,
+`content/games/`, or `content/blog/`). The `categories = ["projects"]` taxonomy
+is still present on project posts (and still powers `/categories/projects/`),
+but folder membership is now the source of truth. To add a project, drop a page
+bundle under `content/projects/`; for a game, under `content/games/`; for a blog
+post, under `content/blog/`.
+
+#### Extra front matter for `content/games/<slug>/index.md`
+Game pages extend the standard front matter with structured `[extra]` fields:
+```toml
+[extra]
+image = "cover.jpg"
+featured = true
+play_url = "https://play.abhatem.com/<slug>/index.html" # R2 requires explicit /index.html
+download_size = "~67 MB"
+playtime = "60-90 min"
+genre = "Surreal PS1 Adventure"
+engine = "Godot 4"
+status = "Playable in Browser"
+desktop_recommended = true
+aspect_ratio = "16 / 9"
+controls = ["WASD : Move", "Mouse : Look"]
+# Optional links: itch_url, steam_url, devlog_url, github_url
+```
 
 ### Current content inventory
 | File (page bundle)                                      | Live URL                                  | categories          | Section  |
@@ -108,11 +129,12 @@ is now the source of truth. To add a project, drop a page bundle under
 | `projects/talking_cat/index.md`                        | `/projects/talking-cat/`                  | projects            | Projects |
 | `projects/lehelpinghand/index.md`                      | `/projects/lehelpinghand/`                | projects, hackathon | Projects |
 | `projects/RoboLens/index.md`                           | `/projects/robolens/`                     | projects            | Projects |
+| `games/whisper/index.md`                               | `/games/whisper/`                         | games               | Games    |
 | `blog/surface-hermes/index.md`                         | `/blog/surface-hermes/`                   | tech                | Blog     |
 | `blog/parsec-setup/index.md`                           | `/blog/parsec-setup/`                     | tech                | Blog     |
 | `blog/window_managers/index.md`                        | `/blog/window-managers/`                  | takes               | Blog     |
 | `blog/emacs_post/index.md`                             | `/blog/emacs-vscode-journey/`             | takes               | Blog     |
-| `pages/about.md`                                        | `/about/` (via `path="about"`)            | —                   | Page     |
+| `pages/about.md`                                        | `/about/` (via `path="about"`)            | -                   | Page     |
 
 Every moved post carries an `aliases = ["/old-flat-url/"]` line so its previous
 top-level URL 301-redirects to the new nested one.
@@ -123,13 +145,15 @@ top-level URL 301-redirects to the new nested one.
 
 ```
 templates/
-├── index.html              # BASE layout (full <html>, nav, header, sidebar, footer)
-│                           #   + default `block main` = the HOMEPAGE LANDING (latest
-│                           #     Projects as cards + latest Blog as a list, via get_section)
+├── index.html              # BASE layout (full <html>, nav, header, content_layout, sidebar, footer)
+│                           #   + default `block main` = HOMEPAGE LANDING (Projects 2x2 grid +
+│                           #     Games showcase, via get_section)
 ├── section.html            # Listing template for /projects and /blog (paginated post_max cards)
+├── games_section.html      # Retro arcade shelf for /games (wide banner for 1 game, 2-col grid for 2+)
+├── game.html               # Full-width (span12, no sidebar) Click-to-Play theater stage for /games/<slug>/
 ├── page.html               # Single post; extends index.html; overrides breadcrumb/header/meta/main
-├── macros.html             # post_max (rich card), post_min (date | title line), paginator
-├── about.html              # EMPTY / dead — about.md renders via page.html, not this
+├── macros.html             # post_max, post_min, post_card_compact, game_card, paginator
+├── about.html              # EMPTY / dead - about.md renders via page.html, not this
 ├── 404.html
 ├── categories/
 │   ├── list.html           # all categories; extends index.html
@@ -144,13 +168,15 @@ templates/
 
 ### Template inheritance & lookup facts that matter
 - **`index.html` is the base** that every other template `extends`. It owns the
-  `<html>`, nav bar, the `header`/`meta`/`breadcrumb`/`main`/`sidebar` blocks,
-  and the footer. Its default `block main` renders a 2×2 compact grid of
-  projects (`post_card_compact`), prioritizing any project with
-  `extra.featured = true` (e.g., RoboLens) and supporting optional
-  `extra.image_position` for thumbnail crop alignment.
+  `<html>`, nav bar, the `header`/`meta`/`breadcrumb`/`content_layout`
+  (`main` + `sidebar`) blocks, and the footer. Its default `block main` renders
+  a 2x2 compact grid of projects (`post_card_compact`) followed by a **Games**
+  showcase (`game_card`: wide horizontal banner when 1 game exists, 2-column
+  grid once 2+ games exist). `game.html` overrides `block content_layout` to go
+  full-width (`span12`, no sidebar) for the browser theater viewport.
 - Zola renders the **root section** (`content/_index.md`) with `index.html`,
-  and subsections (`projects/`, `blog/`) with `templates/section.html`.
+  `projects/` and `blog/` with `templates/section.html`, and `games/` with
+  `templates/games_section.html`.
 - The sidebar (Latest Blog Posts on non-`/blog/` pages + Search + Categories +
   compact Tags) lives in `index.html`'s `block sidebar` and is inherited
   everywhere.
@@ -196,11 +222,8 @@ templates/
 
 ## 6. Common tasks
 
-- **New post:** create a page bundle under the right section —
-  `content/blog/<folder>/index.md` or `content/projects/<folder>/index.md` —
-  with the front matter in §3 (don't forget a `date`). Colocate images in the
-  same folder; reference them with `![alt](logo.png)` or the `resize_image`
-  shortcode. Set `extra.image` to a colocated filename for the card thumbnail.
+- **New post:** create a page bundle under the right section (`content/blog/<folder>/index.md` or `content/projects/<folder>/index.md`) with the front matter in §3 (don't forget a `date`). Colocate images in the same folder; reference them with `![alt](logo.png)` or the `resize_image` shortcode. Set `extra.image` to a colocated filename for the card thumbnail.
+- **New browser game:** upload the static web build to Cloudflare R2 bucket `abhatem-play` under `<slug>/` (never commit large `.wasm`/`.pck` binaries into this repo; see `story-mode/tools/deploy_web_r2.sh` for the Wrangler upload script with MIME types and cache headers). Then add `content/games/<slug>/index.md` + `cover.jpg` with `play_url = "https://play.abhatem.com/<slug>/index.html"`. R2 custom domains serve exact object keys, so always include `/index.html` in `play_url`.
 - **Embed YouTube:** `{{ youtube(id="VIDEO_ID") }}`.
 - **Change nav:** edit `config.extra.zola386_menu` in `config.toml`.
 - **Change styles:** edit `sass/site.scss` (auto-compiled). Avoid editing

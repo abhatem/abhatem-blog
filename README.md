@@ -7,7 +7,7 @@ This blog is where I write about my projects and things I'm learning, with topic
 ## Tech Stack
 
 *   **Static Site Generator:** [Zola](https://www.getzola.org/)
-*   **Hosting:** [Netlify](https://www.netlify.com/)
+*   **Hosting:** [Netlify](https://www.netlify.com/) (site) + Cloudflare R2 at `play.abhatem.com` (playable browser games)
 *   **Theme:** Based on the awesome retro theme [zola.386](https://github.com/lopes/zola.386) by [lopes](https://github.com/lopes).
 
 ## Development
