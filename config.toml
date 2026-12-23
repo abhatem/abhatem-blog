@@ -35,8 +35,6 @@ zola386_menu = [
   { path = "", name = "Home" },
   { path = "projects", name = "Projects" },
   { path = "blog", name = "Blog" },
-  { path = "categories", name = "Categories" },
-  { path = "tags", name = "Tags" },
   { path = "about", name = "About" },
 ]
 
@@ -46,6 +44,7 @@ zola386_menu = [
 
 ### SOCIAL MEDIA
 image = "images/android-chrome-512x512.png"
+# email = "hello@abhatem.com"
 twitter_user = "abhatem2689"
 linkedin_user = "abhatem"
 github_user = "abhatem"

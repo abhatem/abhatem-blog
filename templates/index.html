@@ -89,6 +89,27 @@
           <h1>{{ config.title }} <small>{{ config.description }}</small></h1>
         </div>
       </div>
+      <section class="home-intro" aria-label="Introduction">
+        <p class="home-intro__text">
+          <strong>{{ config.extra.author }}</strong> &middot; Embedded systems developer &amp; TUM Robotics M.Sc. grad in Munich.
+          Tinkering with hardware, robotics, and self-hosted AI by night.
+        </p>
+        <div class="home-intro__links">
+          <a class="home-intro__link" href="{{ get_url(path='about') }}">About &amp; Contact</a>
+          {% if config.extra.github_user %}
+            <a class="home-intro__link" href="https://github.com/{{ config.extra.github_user }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+          {% endif %}
+          {% if config.extra.linkedin_user %}
+            <a class="home-intro__link" href="https://linkedin.com/in/{{ config.extra.linkedin_user }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          {% endif %}
+          {% if config.extra.twitter_user %}
+            <a class="home-intro__link" href="https://twitter.com/{{ config.extra.twitter_user }}" target="_blank" rel="noopener noreferrer">Twitter</a>
+          {% endif %}
+          {% if config.extra.email %}
+            <a class="home-intro__link" href="mailto:{{ config.extra.email }}">Email</a>
+          {% endif %}
+        </div>
+      </section>
       {% endblock header %}
       {% block meta %}{% endblock meta %}
     </header>
@@ -157,7 +178,7 @@
           <ul class="search-results__items"></ul>
         </div>
         <p></p>
-        <h1>Categories</h1>
+        <h1><a class="sidebar-heading-link" href="{{ get_url(path='categories') }}">Categories</a></h1>
         <ul class="nav nav-list bs-docs-sidenav">
           {% set categories = get_taxonomy(kind="categories") %}
           {% for cat in categories.items %}
@@ -165,7 +186,7 @@
           {% endfor %}
         </ul>
         <p></p>
-        <h1>Tags</h1>
+        <h1><a class="sidebar-heading-link" href="{{ get_url(path='tags') }}">Tags</a></h1>
         <ul class="nav nav-list bs-docs-sidenav sidebar-tags">
           {% set tags = get_taxonomy(kind="tags") %}
           {% for tag in tags.items %}
@@ -191,6 +212,9 @@
       {% endif %}
       {% if config.extra.twitter_user %}
         | <a href="https://twitter.com/{{ config.extra.twitter_user }}" target="_blank" rel="noopener noreferrer">Twitter</a>
+      {% endif %}
+      {% if config.extra.email %}
+        | <a href="mailto:{{ config.extra.email }}">Email</a>
       {% endif %}
       {% if config.extra.gitlab_user %}
         | <a href="https://gitlab.com/{{ config.extra.gitlab_user }}" target="_blank" rel="noopener noreferrer">GitLab</a>

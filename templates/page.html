@@ -43,8 +43,8 @@
 
 {% block meta %}
 {% if page.date %}
-<p class="text-right">
-  <span class="label label-success">
+<div class="post-meta">
+  <span class="post-meta__pill">
     &becaus;
     {% if page.extra.author %}
       {{ page.extra.author }}
@@ -52,9 +52,9 @@
       {{ config.extra.author }}
     {% endif %}
   </span>
-  <span class="label label-success">&there4; {{ page.date }}</span>
-  <span class="label label-success">&infin; {{ page.reading_time }}'</span>
-</p>
+  <span class="post-meta__pill">&there4; {{ page.date }}</span>
+  <span class="post-meta__pill">&infin; {{ page.reading_time }}'</span>
+</div>
 {% endif %}
 {% endblock meta %}
 
@@ -65,10 +65,9 @@
 
 {% if page.date %}
 <div class="post-reply-cta">
-  <hr class="soften">
   <p>
     Thoughts, questions, or feedback? Reach out on
-    {% if config.extra.github_user %}<a href="https://github.com/{{ config.extra.github_user }}" target="_blank" rel="noopener noreferrer">GitHub</a>{% endif %}{% if config.extra.linkedin_user %}, <a href="https://linkedin.com/in/{{ config.extra.linkedin_user }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>{% endif %}{% if config.extra.twitter_user %}, or <a href="https://twitter.com/{{ config.extra.twitter_user }}" target="_blank" rel="noopener noreferrer">Twitter</a>{% endif %}.
+    {% if config.extra.linkedin_user %}<a href="https://linkedin.com/in/{{ config.extra.linkedin_user }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>{% endif %}{% if config.extra.github_user %}, <a href="https://github.com/{{ config.extra.github_user }}" target="_blank" rel="noopener noreferrer">GitHub</a>{% endif %}{% if config.extra.twitter_user %}, or <a href="https://twitter.com/{{ config.extra.twitter_user }}" target="_blank" rel="noopener noreferrer">Twitter</a>{% endif %}{% if config.extra.email %} (or <a href="mailto:{{ config.extra.email }}">email</a>){% endif %}.
   </p>
 </div>
 {% endif %}
