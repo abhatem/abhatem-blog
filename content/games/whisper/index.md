@@ -1,6 +1,6 @@
 +++
 title = "Whisper"
-description = "A surreal neo-retro first-person psychological adventure across a floating Victorian sky-archipelago."
+description = "A surreal PS1-styled first-person adventure set in a drifting dreamworld."
 date = 2026-12-23
 draft = false
 slug = "whisper"
@@ -36,30 +36,21 @@ controls = [
 ]
 +++
 
-After swallowing a mysterious pill in the real world, you awaken across a floating Victorian sky-archipelago of constellations, clockwork lighthouses, and strange figures all telling you to "meet Him."
-
-Sail a pilotable balloon ship between floating islands, fight with a 6-shot Clockwork Aether-Revolver and a Cane-Sword, and follow the Echo Clouds toward the Empty Hall.
+Drift into a surreal floating world where everyone seems to know why you are here, except you. Explore the skies and uncover what waits ahead.
 
 ## Screenshots
 
 <div class="game-screenshots">
   <figure>
-    <img src="teacup_quay.jpg" alt="Teacup Quay arrival with Lord Rookwell and The Clockwork Hare" loading="lazy">
-    <figcaption>Teacup Quay: first arrival on the sky-archipelago.</figcaption>
+    <img src="teacup_quay.jpg" alt="Whisper arrival courtyard" loading="lazy">
+    <figcaption>First arrival.</figcaption>
   </figure>
   <figure>
-    <img src="airship_helm.jpg" alt="Piloting the balloon airship helm between floating constellations" loading="lazy">
-    <figcaption>At the helm of the balloon ship sailing toward the Orchard constellation.</figcaption>
+    <img src="airship_helm.jpg" alt="Sailing between floating islands" loading="lazy">
+    <figcaption>Sailing between the islands.</figcaption>
   </figure>
   <figure>
-    <img src="revolver_orchard.jpg" alt="Brass revolver combat against the Tin Garrison in the Orchard" loading="lazy">
-    <figcaption>Skirmish with the Tin Garrison using the Clockwork Aether-Revolver.</figcaption>
+    <img src="revolver_orchard.jpg" alt="Combat in the orchard" loading="lazy">
+    <figcaption>Trouble in the orchard.</figcaption>
   </figure>
 </div>
-
-## What's Inside
-
-- **5-Act Psychological Story:** From a quiet bedroom intro to Teacup Quay, the Quiet Court, the Echo Cloud trail, and the Empty Hall finale.
-- **Pilotable Balloon Airship:** Sail freely across ~95 floating islands organized into 4 constellations with sweeping lighthouses, fly-through sky arches, and dockside recall bells.
-- **Hybrid Victorian Combat:** Switch on the fly between a 6-shot brass revolver and a cane-sword with 3-hit combos, parries, and keepsake upgrades.
-- **Neo-Retro Procedural Craft:** Sculpted low-poly meshes and `256x256` Bayer-dithered pixel-art textures built procedurally in Blender and Godot 4.

@@ -545,8 +545,6 @@ footer.container {
 }
 
 .game-links-list {
-  margin-bottom: 14px;
-
   a {
     color: #fefe54;
     text-decoration: underline;
@@ -558,16 +556,6 @@ footer.container {
       background-color: #fefe54;
     }
   }
-}
-
-.game-save-note {
-  margin: 0;
-  padding: 8px 10px;
-  background: #00004d;
-  border-left: 4px solid #00aaaa;
-  font-size: 14px;
-  line-height: 1.45;
-  color: #dddddd;
 }
 
 // Screenshot gallery inside game articles

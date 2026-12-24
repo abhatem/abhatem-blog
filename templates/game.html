@@ -65,7 +65,7 @@
 
       {% if page.extra.desktop_recommended %}
       <div class="game-mobile-notice" role="note">
-        <strong>Desktop recommended:</strong> {{ page.title }} uses keyboard + mouse controls and desktop WebGL shaders. You can still inspect screenshots below or open the direct build link on a desktop browser.
+        <strong>Desktop recommended:</strong> {{ page.title }} uses keyboard + mouse or controller and desktop WebGL shaders. You can still inspect screenshots below or open the direct build link on a desktop browser.
       </div>
       {% endif %}
 
@@ -90,7 +90,7 @@
             </button>
             <p class="game-poster__hint">
               {% if page.extra.download_size %}Loads {{ page.extra.download_size }} WebGL build on demand{% else %}Loads browser build on demand{% endif %}
-              {% if page.extra.desktop_recommended %} &middot; Keyboard &amp; Mouse{% endif %}
+              {% if page.extra.desktop_recommended %} &middot; Keyboard &amp; Mouse or Controller{% endif %}
             </p>
           </div>
         </div>
@@ -131,9 +131,6 @@
           {% endif %}
           <li><a href="{{ get_url(path='games') }}">&larr; Back to all games</a></li>
         </ul>
-        <p class="game-save-note">
-          Progress saves locally inside your browser storage (IndexedDB). Press <code>Esc</code> at any time to release the mouse cursor or pause.
-        </p>
       </div>
     </section>
     {% endif %}
