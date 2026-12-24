@@ -20,19 +20,21 @@ engine = "Godot 4"
 status = "Playable in Browser"
 desktop_recommended = true
 aspect_ratio = "16 / 9"
-controls = [
-  "WASD : Move / Sail airship",
-  "Mouse : Look around",
-  "Space / Shift : Jump / Dodge (Airship Ascend / Descend)",
-  "E : Interact (NPCs, Ship Helm, Recall Bells, Pickups)",
-  "Left Click : Shoot Revolver / Slash Cane-Sword",
-  "Right Click : Aim / Guard & Perfect Parry",
-  "1 / 2 / Q / Scroll : Switch weapon",
-  "R : Reload / Emergency ship patch",
-  "H : Drink Warm Tea Flask (Heal)",
-  "B : Recall balloon ship",
-  "J / Tab : Objectives & Satchel",
-  "Esc : Pause menu / Release mouse",
+controls_table = [
+  { action = "Move / Sail", kbm = "WASD", pad = "Left Stick" },
+  { action = "Look", kbm = "Mouse", pad = "Right Stick" },
+  { action = "Jump / Ascend", kbm = "Space", pad = "A" },
+  { action = "Dodge / Descend", kbm = "Shift", pad = "B" },
+  { action = "Interact", kbm = "E", pad = "X" },
+  { action = "Attack", kbm = "Left Click", pad = "RT" },
+  { action = "Aim / Guard & Parry", kbm = "Right Click", pad = "LT" },
+  { action = "Switch Weapon", kbm = "1 / 2 / Q / Scroll", pad = "D-pad L/R or Y" },
+  { action = "Reload / Patch", kbm = "R", pad = "RB" },
+  { action = "Heal", kbm = "H", pad = "D-pad Up" },
+  { action = "Recall Ship", kbm = "B", pad = "D-pad Down" },
+  { action = "Grab / Drop", kbm = "F", pad = "LB" },
+  { action = "Objectives / Satchel", kbm = "J / Tab", pad = "View / Back" },
+  { action = "Pause / Release Mouse", kbm = "Esc", pad = "Start" },
 ]
 +++
 

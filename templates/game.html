@@ -98,16 +98,39 @@
     </section>
     {% endif %}
 
-    {% if page.extra.controls or page.extra.itch_url or page.extra.steam_url or page.extra.github_url or page.extra.devlog_url %}
+    {% if page.extra.controls_table or page.extra.controls or page.extra.itch_url or page.extra.steam_url or page.extra.github_url or page.extra.devlog_url %}
     <section class="game-info-grid" aria-label="Game controls and links">
-      {% if page.extra.controls %}
+      {% if page.extra.controls_table or page.extra.controls %}
       <div class="game-panel">
         <h2 class="game-panel__title">Controls</h2>
+        {% if page.extra.controls_table %}
+        <div class="game-controls-wrap">
+          <table class="game-controls-table">
+            <thead>
+              <tr>
+                <th>Action</th>
+                <th>Keyboard / Mouse</th>
+                <th>Controller</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in page.extra.controls_table %}
+              <tr>
+                <td>{{ row.action }}</td>
+                <td class="game-controls-key">{{ row.kbm }}</td>
+                <td class="game-controls-key">{{ row.pad }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
         <ul class="game-controls-list">
           {% for item in page.extra.controls %}
           <li>{{ item }}</li>
           {% endfor %}
         </ul>
+        {% endif %}
       </div>
       {% endif %}
 
