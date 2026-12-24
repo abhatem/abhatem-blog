@@ -6,6 +6,7 @@
 {% block ogtitle %}{{ config.title }} - {{ page.title }}{% endblock ogtitle %}
 {% block ogdesc %}{% if page.description %}{{ page.description }}{% else %}{{ config.description }}{% endif %}{% endblock ogdesc %}
 {% block ogurl %}{{ page.permalink | safe }}{% endblock ogurl %}
+{% block canonical %}<link rel="canonical" href="{{ page.permalink | safe }}">{% endblock canonical %}
 {% block ogtype %}website{% endblock ogtype %}
 {% block ogimg %}{% if page.extra.image %}{% if page.extra.image is containing('://') %}{{ page.extra.image }}{% else %}{{ page.permalink | safe }}{{ page.extra.image }}{% endif %}{% elif config.extra.image %}{% if config.extra.image is containing('://') %}{{ config.extra.image }}{% else %}{{ get_url(path=config.extra.image, trailing_slash=false) | safe }}{% endif %}{% endif %}{% endblock ogimg %}
 {% block ogaltimg %}{{ page.title }}{% endblock ogaltimg %}

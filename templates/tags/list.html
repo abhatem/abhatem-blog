@@ -1,6 +1,7 @@
 {% extends "index.html" %}
 
 {% block title %}{{ config.title }} - {{ config.extra.label_tags }}{% endblock title %}
+{% block robots %}<meta name="robots" content="noindex, follow">{% endblock robots %}
 
 {% block header %}
 <div class="page-header">

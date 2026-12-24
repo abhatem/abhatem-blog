@@ -1,10 +1,9 @@
 +++
 title = "My AI Agent Setup: Local Models, Cloud APIs, and a Lot of Tinkering"
-description = "What happened when I tried to build a useful personal AI agent around one desktop GPU."
+description = "Building a personal AI agent with Hermes, local Qwen on an RTX 5070 Ti (16 GB VRAM), Groq voice transcription, and cloud reasoning APIs."
 date = 2026-08-01
 draft = false
 slug = "personal-ai-agent-stack"
-aliases = ["/blog/personal-ai-agent-stack/"]
 
 [taxonomies]
 categories = ["projects"]

@@ -1,6 +1,6 @@
 +++
-title = "My old note taking machine now hosts my AI assistant"
-description = "Moving Hermes onto the Surface Pro 7 I used during my master's, with my phone, MacBook and desktop connecting to the same setup."
+title = "Self-hosting Hermes, my AI assistant, on an old Surface Pro 7"
+description = "Moving Hermes Agent onto a Surface Pro 7 running Linux, with my phone, MacBook, and desktop PC connected over Tailscale."
 date = 2026-11-17
 draft = false
 slug = "surface-hermes"

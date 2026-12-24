@@ -21,7 +21,7 @@ structural.
 | Hosting        | Netlify; auto-deploys on push to `master`. Build command: `zola build`  |
 | DNS            | Cloudflare (Free DNS; domain stays registered on Namecheap). Existing Netlify (`@`, `www`) and Hostinger (`plausible`) records are kept **DNS only (grey cloud)** so SSL renewals work untouched |
 | Game hosting   | Cloudflare R2 bucket `abhatem-play` bound to `play.abhatem.com` (proxied); embedded via Click-to-Play iframe on `/games/<slug>/` |
-| Analytics      | Plausible (self-hosted at `plausible.abhatem.com`), wired in `templates/index.html` |
+| Analytics      | Plausible (self-hosted at `plausible.abhatem.com`, `script.outbound-links.js`), wired in `templates/index.html` |
 | Comments       | Disqus, **disabled** (config `disqus` is commented out); per-page `extra.comments` flag exists but is inert |
 
 Local dev: `zola serve` → http://127.0.0.1:1111. Build: `zola build` → `public/`
@@ -136,8 +136,14 @@ controls = ["WASD : Move", "Mouse : Look"]
 | `blog/emacs_post/index.md`                             | `/blog/emacs-vscode-journey/`             | takes               | Blog     |
 | `pages/about.md`                                        | `/about/` (via `path="about"`)            | -                   | Page     |
 
-Every moved post carries an `aliases = ["/old-flat-url/"]` line so its previous
-top-level URL 301-redirects to the new nested one.
+Redirects for legacy flat URLs and removed posts live in `static/_redirects`
+(true Netlify HTTP `301!` redirects — prefer this over Zola `aliases`, which
+emit HTTP 200 HTML meta-refresh stubs and split analytics).
+
+SEO templates: `templates/index.html` emits `<link rel="canonical">` and an
+overridable `robots` block (taxonomy and 404 templates set `noindex`).
+`templates/sitemap.xml` excludes `/tags/`, `/categories/`, and `/page/` URLs so
+the sitemap stays focused on content pages.
 
 ---
 

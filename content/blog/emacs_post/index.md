@@ -4,7 +4,6 @@ description = "after returning to emacs from using vscode for my thesis, it feel
 date = 2024-04-27
 draft = false
 slug = "emacs_vscode_journey"
-aliases = ["/emacs-vscode-journey/"]
 
 [taxonomies]
 categories = ["takes"]

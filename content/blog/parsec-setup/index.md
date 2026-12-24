@@ -1,10 +1,9 @@
 +++
-title = "The \"Have You Tried Turning It Off and On Again?\" Remote Setup"
-description = "A guide to setting up remote gaming and work using Parsec with a client laptop connected to a powerful desktop PC."
+title = "Remote PC Setup with Parsec and a Smart Plug (\"Have You Tried Turning It Off and On Again?\")"
+description = "Remote gaming and game dev using Parsec, dual-boot GRUB to Windows, and a smart plug with BIOS Restore on AC Power Loss for remote hard resets."
 date = 2025-12-23
 draft = false
 slug = "parsec-setup"
-aliases = ["/parsec-setup/"]
 
 [taxonomies]
 categories = ["tech"]

@@ -1,0 +1,21 @@
+# Permanent HTTP 301 redirects for legacy flat URLs and moved posts
+/talking-cat                             /projects/talking-cat/              301!
+/talking-cat/                            /projects/talking-cat/              301!
+/lehelpinghand                           /projects/lehelpinghand/            301!
+/lehelpinghand/                          /projects/lehelpinghand/            301!
+/robolens                                /projects/robolens/                 301!
+/robolens/                               /projects/robolens/                 301!
+/parsec-setup                            /blog/parsec-setup/                 301!
+/parsec-setup/                           /blog/parsec-setup/                 301!
+/window-managers                         /blog/window-managers/              301!
+/window-managers/                        /blog/window-managers/              301!
+/emacs-vscode-journey                    /blog/emacs-vscode-journey/         301!
+/emacs-vscode-journey/                   /blog/emacs-vscode-journey/         301!
+/blog/personal-ai-agent-stack            /projects/personal-ai-agent-stack/  301!
+/blog/personal-ai-agent-stack/           /projects/personal-ai-agent-stack/  301!
+
+# Removed post that still receives search traffic -> redirect to Blog index
+/cmake-build-for-cyclone-physics         /blog/                              301!
+/cmake-build-for-cyclone-physics/        /blog/                              301!
+/blog/cmake-build-for-cyclone-physics    /blog/                              301!
+/blog/cmake-build-for-cyclone-physics/   /blog/                              301!
