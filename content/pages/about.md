@@ -24,4 +24,4 @@ Always happy to chat about embedded systems, robotics, interesting projects, or 
 
 - **Best way to reach me:** message me on [LinkedIn](https://linkedin.com/in/abhatem).
 - **Code & projects:** [GitHub](https://github.com/abhatem).
-- **Quick chats & tinkering:** [Twitter / X](https://twitter.com/abhatem2689).
+- **Quick chats & tinkering:** [Twitter / X](https://x.com/abhatem_).

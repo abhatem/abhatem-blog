@@ -82,4 +82,4 @@ The site is automatically deployed to Netlify on pushes to the main branch. The 
 - Name: Abdullah Al-Hatem
 - GitHub: [abhatem](https://github.com/abhatem)
 - LinkedIn: [abhatem](https://linkedin.com/in/abhatem)
-- Twitter: [@abhatem2689](https://twitter.com/abhatem2689)
+- Twitter: [@abhatem_](https://x.com/abhatem_)
